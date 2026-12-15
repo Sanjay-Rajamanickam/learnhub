@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnHub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <strong class="brand">LearnHub</strong>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#learning">My Learning</a>
+      <a href="#about">About</a>
+    </nav>
+    <span class="version" id="version">v1.0.0</span>
+  </header>
+ 
+  <main id="main" tabindex="-1">
+    <section id="home" class="view">
+      <h1>Build your skills. Grow your career.</h1>
+      <div class="hero">
+        <h2>Corporate learning portal</h2>
+        <p>Discover instructor-led courses and reserve a seat.</p>
+        <a class="btn" href="#courses">Browse courses</a>
+      </div>
+      <div class="cats">
+        <span>Cloud &amp; DevOps</span><span>Programming</span><span>Data &amp; AI</span>
+      </div>
+      <p>Learn at your own pace. Track your enrolments.</p>
+    </section>
+ 
+    <section id="courses" class="view">
+      <h1>Explore training courses</h1>
+      <div class="filters">
+        <div>
+          <label for="search">Search courses</label>
+          <input id="search" type="search" placeholder="e.g. Python">
+        </div>
+        <div>
+          <label for="category">Category</label>
+          <select id="category"><option value="">All</option></select>
+        </div>
+      </div>
+      <p id="result-count" aria-live="polite"></p>
+      <div id="course-list"></div>
+      <p id="no-results" hidden>No courses found. Try a different search or category.</p>
+    </section>
+ 
+    <!-- Member 2: build the enrolment form inside this section -->
+    <section id="enrol" class="view">
+      <h1>Enrol in a training session</h1>
+      <div id="enrol-root"></div>
+    </section>
+ 
+    <!-- Member 2: render the enrolment list inside this section -->
+    <section id="learning" class="view">
+      <h1>My Learning</h1>
+      <div id="learning-root"></div>
+    </section>
+ 
+    <section id="about" class="view">
+      <h1>About LearnHub</h1>
+      <p>LearnHub is a fictional corporate training portal used for an engineering exercise. All courses, employees and enrolments are simulated and stored only in this browser.</p>
+      <p>Release version: <strong id="about-version">v1.0.0</strong></p>
+    </section>
+  </main>
+ 
+  <script src="js/catalog.js"></script>
+</body>
+</html>
