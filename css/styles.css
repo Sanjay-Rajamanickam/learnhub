@@ -1,0 +1,104 @@
+:root {
+  --navy:#0a1930; --navy-2:#13294b; --teal:#0f766e; --teal-2:#14b8a6;
+  --bg:#f3f6fa; --card:#fff; --text:#16202e; --muted:#5b6b7f; --line:#e2e8f0;
+  --ok:#166534; --ok-bg:#e7f6ec; --err:#991b1b; --err-bg:#fdecec;
+  --shadow:0 1px 2px rgba(10,25,48,.06), 0 8px 24px rgba(10,25,48,.08);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6; }
+h1 { font-size:clamp(1.6rem,4vw,2.3rem); letter-spacing:-.02em; margin:0 0 16px; color:var(--navy); }
+h2,h3 { color:var(--navy); }
+ 
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:8px; top:8px; background:#fff; padding:8px 12px; border-radius:6px; z-index:100; }
+ 
+/* Header */
+.topbar { position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px;
+  padding:14px 28px; color:#fff; background:linear-gradient(135deg,var(--navy),var(--navy-2));
+  box-shadow:0 4px 20px rgba(10,25,48,.25); }
+.brand { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; }
+.brand::before { content:""; display:inline-block; width:12px; height:12px; margin-right:10px;
+  border-radius:3px; background:linear-gradient(135deg,var(--teal-2),#5eead4); }
+.topbar nav { display:flex; flex-wrap:wrap; gap:6px; flex:1; }
+.topbar nav a { color:#cbd5e1; text-decoration:none; padding:8px 14px; border-radius:999px;
+  font-weight:500; transition:.2s; }
+.topbar nav a:hover { background:rgba(255,255,255,.12); color:#fff; }
+.version { font-size:.78rem; padding:4px 12px; border-radius:999px; background:rgba(20,184,166,.18);
+  border:1px solid rgba(94,234,212,.4); color:#99f6e4; font-weight:600; }
+ 
+main { max-width:980px; margin:0 auto; padding:32px 20px 60px; }
+.view { display:none; animation:fade .35s ease; }
+.view.active { display:block; }
+@keyframes fade { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+ 
+/* Hero */
+.hero { position:relative; overflow:hidden; color:#fff; padding:36px 32px; border-radius:20px; margin-bottom:24px;
+  background:radial-gradient(circle at 85% 20%,rgba(94,234,212,.35),transparent 45%),
+             linear-gradient(135deg,var(--navy-2),var(--teal)); box-shadow:var(--shadow); }
+.hero h2 { color:#fff; font-size:1.7rem; margin:0 0 8px; }
+.hero p { margin:0 0 20px; color:#d6f3ef; max-width:480px; }
+.cats { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+.cats span { background:var(--card); padding:10px 20px; border-radius:999px; font-weight:600;
+  color:var(--navy); border:1px solid var(--line); box-shadow:var(--shadow); }
+ 
+/* Buttons */
+.btn, button { background:linear-gradient(135deg,var(--teal),var(--teal-2)); color:#fff; border:0;
+  padding:11px 22px; border-radius:10px; font-size:.95rem; font-weight:600; cursor:pointer;
+  text-decoration:none; display:inline-block; transition:.2s; box-shadow:0 4px 12px rgba(15,118,110,.3); }
+.btn:hover, button:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(15,118,110,.4); }
+.hero .btn { background:#fff; color:var(--navy); box-shadow:none; }
+button.danger { background:linear-gradient(135deg,#b91c1c,#ef4444); box-shadow:none; }
+ 
+/* Filters */
+.filters { display:flex; flex-wrap:wrap; gap:16px; padding:18px; background:var(--card);
+  border-radius:16px; box-shadow:var(--shadow); margin-bottom:16px; }
+label { display:block; font-weight:600; font-size:.85rem; color:var(--muted); margin-bottom:6px; }
+input, select { padding:11px 14px; font-size:1rem; border:1.5px solid var(--line); border-radius:10px;
+  min-width:220px; background:#fff; color:var(--text); transition:.2s; }
+input:hover, select:hover { border-color:#94a3b8; }
+#result-count { color:var(--muted); font-size:.9rem; }
+ 
+/* Course cards */
+.course { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--teal-2);
+  border-radius:16px; padding:20px 22px; margin-bottom:16px; display:flex; flex-wrap:wrap;
+  justify-content:space-between; gap:16px; align-items:center; box-shadow:var(--shadow); transition:.25s; }
+.course:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(10,25,48,.14); }
+.course h3 { margin:0 0 4px; font-size:1.2rem; }
+.course p { margin:0 0 6px; }
+.meta { font-size:.85rem; font-weight:600; color:var(--teal); text-transform:uppercase; letter-spacing:.04em; }
+.sessions { font-size:.85rem; color:var(--muted); }
+#no-results { padding:24px; text-align:center; background:var(--card); border-radius:16px;
+  border:2px dashed var(--line); color:var(--muted); }
+ 
+/* Reusable for Member 2: forms, alerts, tables */
+.card { background:var(--card); padding:24px; border-radius:16px; box-shadow:var(--shadow); }
+.form-row { margin-bottom:16px; }
+.form-row input, .form-row select { width:100%; }
+.alert { padding:14px 18px; border-radius:12px; margin:12px 0; font-weight:500; }
+.alert.success { background:var(--ok-bg); color:var(--ok); border-left:5px solid #22c55e; }
+.alert.error { background:var(--err-bg); color:var(--err); border-left:5px solid #ef4444; }
+.status { display:inline-block; padding:3px 12px; border-radius:999px; font-size:.8rem; font-weight:700; }
+.status.enrolled { background:var(--ok-bg); color:var(--ok); }
+.status.cancelled { background:#eef1f5; color:var(--muted); }
+table { width:100%; border-collapse:collapse; background:var(--card); border-radius:16px;
+  overflow:hidden; box-shadow:var(--shadow); }
+th { background:var(--navy); color:#fff; text-align:left; padding:14px; }
+td { padding:14px; border-bottom:1px solid var(--line); }
+ 
+/* Accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, main:focus-visible {
+  outline:3px solid #fbbf24; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+ 
+/* Responsive */
+@media (max-width:640px) {
+  .topbar { padding:12px 16px; }
+  main { padding:20px 14px 40px; }
+  .hero { padding:26px 20px; }
+  input, select { width:100%; min-width:0; }
+  .filters > div { width:100%; }
+  .course { flex-direction:column; align-items:flex-start; }
+  .course button { width:100%; }
+}
