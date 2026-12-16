@@ -1,0 +1,70 @@
+name: LearnHub CD
+ 
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Approved release tag (example: v1.0.0)"
+        required: true
+        type: string
+ 
+permissions:
+  contents: read
+ 
+jobs:
+  package:
+    runs-on: ubuntu-latest
+ 
+    steps:
+      - name: Checkout Approved Release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version }}
+          persist-credentials: false
+ 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+ 
+      - name: Validate Project Files
+        run: |
+          test -f index.html
+          test -f css/styles.css
+          test -f js/catalog.js
+          test -f js/enrol.js
+          test -f js/logic.js
+          test -f data/courses.json
+          test -f tests/logic.test.js
+ 
+      - name: JavaScript Syntax Check
+        run: |
+          node --check js/catalog.js
+          node --check js/enrol.js
+          node --check js/logic.js
+          node --check tests/logic.test.js
+ 
+      - name: Run Automated Tests
+        run: node --test tests/logic.test.js
+ 
+      - name: Create Release Artifact
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          zip -r "learnhub-${VERSION}.zip" \
+            index.html css js data
+ 
+          sha256sum "learnhub-${VERSION}.zip" \
+            > "learnhub-${VERSION}.zip.sha256"
+ 
+          sha256sum -c "learnhub-${VERSION}.zip.sha256"
+ 
+      - name: Upload Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: learnhub-release
+          path: |
+            learnhub-*.zip
+            learnhub-*.zip.sha256
+          if-no-files-found: error
+ 
