@@ -53,13 +53,39 @@
     <!-- Member 2: build the enrolment form inside this section -->
     <section id="enrol" class="view">
       <h1>Enrol in a training session</h1>
-      <div id="enrol-root"></div>
+      <div id="enrol-root">
+  <form id="enrolment-form" novalidate>
+    <label for="enrol-course">Course</label>
+    <input type="text" id="enrol-course" readonly placeholder="Select a course from Courses">
+    <input type="hidden" id="enrol-course-id">
+ 
+    <label for="enrol-session">Session</label>
+    <select id="enrol-session" disabled>
+      <option value="">Select a session</option>
+    </select>
+ 
+    <label for="employee-name">Employee name</label>
+    <input type="text" id="employee-name" maxlength="100" autocomplete="name">
+ 
+    <label for="employee-id">Employee ID</label>
+    <input type="text" id="employee-id" maxlength="30">
+ 
+    <p role="status" aria-live="polite">Available seats: <strong id="available-seats">--</strong></p>
+ 
+    <button type="button" id="confirm-enrolment">Confirm enrolment</button>
+ 
+    <div id="enrol-message" role="alert" hidden></div>
+    <div id="enrol-confirmation" role="status" hidden></div>
+  </form>
+</div>
     </section>
  
     <!-- Member 2: render the enrolment list inside this section -->
     <section id="learning" class="view">
       <h1>My Learning</h1>
-      <div id="learning-root"></div>
+      <div id="learning-root">
+  <div id="my-learning-list"></div>
+</div>
     </section>
  
     <section id="about" class="view">
@@ -69,6 +95,8 @@
     </section>
   </main>
  
-  <script src="js/catalog.js"></script>
+ <script src="js/logic.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/enrol.js"></script>
 </body>
 </html>
