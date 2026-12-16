@@ -89,7 +89,10 @@ resource "aws_instance" "web" {
   subnet_id              = aws_subnet.public.id
   vpc_security_group_ids = [aws_security_group.web.id]
   key_name               = var.key_name
-  user_data              = file("${path.module}/user_data.sh")
+  user_data = templatefile("${path.module}/user_data.sh", {
+    site_b64 = filebase64("${path.module}/site.tar.gz")
+  })
+  user_data_replace_on_change = true
 
   root_block_device {
     volume_size = 8
