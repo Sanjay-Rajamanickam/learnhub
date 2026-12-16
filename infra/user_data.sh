@@ -20,3 +20,9 @@ EOF
 systemctl daemon-reload
 systemctl enable --now node_exporter
  
+ # Deploy LearnHub site
+echo "${site_b64}" | base64 -d > /tmp/site.tar.gz
+rm -rf /usr/share/nginx/html/*
+tar xzf /tmp/site.tar.gz -C /usr/share/nginx/html
+chown -R nginx:nginx /usr/share/nginx/html
+systemctl restart nginx
