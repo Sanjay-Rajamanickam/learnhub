@@ -1,0 +1,31 @@
+groups:
+  - name: learnhub
+    rules:
+      - alert: WebsiteDown
+        expr: probe_success == 0
+        for: 30s
+        annotations:
+          summary: "Website failed 2 consecutive probes"
+      - alert: EnrolmentFailureRate
+        expr: (sum(increase(learnhub_enrolments_total{outcome="failure"}[5m])) / sum(increase(learnhub_enrolments_total[5m]))) > 0.05 and sum(increase(learnhub_enrolments_total[5m])) >= 20
+        annotations:
+          summary: "Enrolment failure rate above 5% with 20+ valid attempts in 5m"
+      - alert: HighP95Latency
+        expr: histogram_quantile(0.95, sum(rate(loki_process_custom_http_request_duration_seconds_bucket[1m])) by (le)) > 0.5
+        for: 2m
+        annotations:
+          summary: "HTTP P95 above 500 ms for 2m"
+      - alert: HighCPU
+        expr: 100 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100 > 80
+        for: 2m
+        annotations:
+          summary: "CPU above 80% for 2m"
+      - alert: HighMemory
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 85
+        for: 2m
+        annotations:
+          summary: "Memory above 85% for 2m"
+      - alert: HighDisk
+        expr: (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 > 80
+        annotations:
+          summary: "Disk above 80%"

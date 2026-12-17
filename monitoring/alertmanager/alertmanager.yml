@@ -1,0 +1,12 @@
+route:
+  receiver: mailpit
+  group_wait: 10s
+  repeat_interval: 1h
+receivers:
+  - name: mailpit
+    email_configs:
+      - to: sre@learnhub.local
+        from: alertmanager@learnhub.local
+        smarthost: mailpit:1025
+        require_tls: false
+        send_resolved: true
