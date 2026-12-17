@@ -1,4 +1,8 @@
+window.LHT = window.LHT || { begin(){}, span(n, f){ return f(); }, enrol(){} };
+
 (function () {
+
+ const T = window.LHT;
 
  const L = window.LearnHubLogic;
  const $ = id => document.getElementById(id);
@@ -198,71 +202,99 @@
 
  function onSubmit(e) {
 
-  e.preventDefault();
+  try {
+   T.begin();
+   e.preventDefault();
 
-  const selectedCourse = courses().find(c =>
-   c.id === $('f-course').value
-  );
+   const selectedCourse = courses().find(c =>
+    c.id === $('f-course').value
+   );
 
-  const prerequisiteValue =
-   $('f-prerequisite').value;
+   const prerequisiteValue =
+    $('f-prerequisite').value;
 
   const prerequisiteCompleted =
    prerequisiteValue === 'yes';
 
-  // TASK 6: Extra UI-level eligibility protection
-  if (
-   selectedCourse &&
-   String(selectedCourse.level).trim().toLowerCase() === 'intermediate' &&
-   !prerequisiteCompleted
-  ) {
+   // TASK 6: Extra UI-level eligibility protection
+   if (
+    selectedCourse &&
+    String(selectedCourse.level).trim().toLowerCase() === 'intermediate' &&
+    !prerequisiteCompleted
+   ) {
 
-   $('enrol-errors').innerHTML = `
-    <div class="alert error">
-     <strong>Enrolment Rejected!</strong>
-     <p>
-      Eligibility rejected: Prerequisite course
-      must be completed before enrolling in an
-      Intermediate course.
-     </p>
-    </div>
-   `;
+    $('enrol-errors').innerHTML = `
+     <div class="alert error">
+      <strong>Enrolment Rejected!</strong>
+      <p>
+       Eligibility rejected: Prerequisite course
+       must be completed before enrolling in an
+       Intermediate course.
+      </p>
+     </div>
+    `;
 
-   return;
+    return;
+   }
+
+   const sessionId = $('f-session').value;
+   const courseId = $('f-course').value;
+   const found = T.span('session_validation', () => {
+    const match = L.findSession(courses(), sessionId);
+    return match && match.course.id === courseId &&
+     new Date(match.session.date) > new Date()
+      ? match
+      : null;
+   });
+   T.span('seat_check', () =>
+    found ? L.seatsLeft(found.session, enrolments) : null
+   );
+
+   // Business logic validation and confirmation
+   const result = T.span('confirmation', () => {
+    const result = L.createEnrolment({
+
+     courseId: courseId,
+     sessionId: sessionId,
+     name: $('f-name').value,
+     empId: $('f-id').value,
+
+     // TASK 6: Send prerequisite flag to logic.js
+     prerequisiteCompleted: prerequisiteCompleted
+
+    }, courses(), enrolments, new Date());
+
+    if (!result.ok) {
+
+     $('enrol-errors').innerHTML =
+      '<div class="alert error"><ul>' +
+      result.errors.map(m =>
+       `<li>${esc(m)}</li>`
+      ).join('') +
+      '</ul></div>';
+
+     return result;
+    }
+
+    enrolments = result.enrolments;
+
+    persist();
+
+    renderConfirmation(result.enrolment);
+
+    renderLearning();
+    return result;
+   });
+
+   if (!result.ok) return;
+
+   T.enrol('success');
+  } catch (error) {
+   try {
+    T.enrol('failure');
+   } catch (telemetryError) {}
+   throw error;
   }
-
-  // Business logic validation
-  const result = L.createEnrolment({
-
-   courseId: $('f-course').value,
-   sessionId: $('f-session').value,
-   name: $('f-name').value,
-   empId: $('f-id').value,
-
-   // TASK 6: Send prerequisite flag to logic.js
-   prerequisiteCompleted: prerequisiteCompleted
-
-  }, courses(), enrolments, new Date());
-
-  if (!result.ok) {
-
-   $('enrol-errors').innerHTML =
-    '<div class="alert error"><ul>' +
-    result.errors.map(m =>
-     `<li>${esc(m)}</li>`
-    ).join('') +
-    '</ul></div>';
-
-   return;
-  }
-
-  enrolments = result.enrolments;
-
-  persist();
-
-  renderConfirmation(result.enrolment);
-
-  renderLearning();
  }
 
  function renderConfirmation(en) {

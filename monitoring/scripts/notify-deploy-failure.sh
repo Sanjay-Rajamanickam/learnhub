@@ -1,0 +1,2 @@
+#!/bin/bash
+curl -s -XPOST localhost:9093/api/v2/alerts -H 'Content-Type: application/json' -d "[{\"labels\":{\"alertname\":\"DeploymentVerificationFailed\",\"release\":\"$1\"},\"annotations\":{\"summary\":\"Post-deployment verification failed for $1\"}}]"
