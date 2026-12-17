@@ -18,12 +18,12 @@ scrape_configs:
   - job_name: collector
     static_configs:
       - targets: ['collector:4000']
-  - job_name: blackbox-local
+  - job_name: blackbox-ec2
     metrics_path: /probe
     params:
       module: [http_2xx]
     static_configs:
-      - targets: ['http://web']
+      - targets: ['http://3.110.84.129/']
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
