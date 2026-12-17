@@ -1,0 +1,7 @@
+bucket_names = {
+  "artifacts" = "learnhub-p21-artifacts-868859238853"
+  "evidence" = "learnhub-p21-evidence-868859238853"
+  "recovery" = "learnhub-p21-recovery-868859238853"
+}
+instance_id = "i-058ce15375282a028"
+website_url = "http://15.252.157.115"

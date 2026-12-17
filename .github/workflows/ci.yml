@@ -1,0 +1,50 @@
+name: LearnHub CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "feature/**"
+      - "hotfix/**"
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate Project Files
+        run: |
+          test -f index.html
+          test -f css/styles.css
+          test -f js/catalog.js
+          test -f js/enrol.js
+          test -f js/logic.js
+          test -f data/courses.json
+          test -f tests/logic.test.js
+
+      - name: JavaScript Syntax Check
+        run: |
+          node --check js/catalog.js
+          node --check js/enrol.js
+          node --check js/logic.js
+          node --check tests/logic.test.js
+
+      - name: Run Automated Tests
+        run: node --test tests/logic.test.js
