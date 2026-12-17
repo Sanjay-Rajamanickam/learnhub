@@ -1,0 +1,27 @@
+local.file_match "nginx" {
+  path_targets = [
+    {"__path__" = "/logs/access.log", "job" = "nginx", "host" = "local-mirror"},
+    {"__path__" = "/logs/ec2-access.log", "job" = "nginx", "host" = "ec2"},
+  ]
+}
+loki.source.file "nginx" {
+  targets    = local.file_match.nginx.targets
+  forward_to = [loki.process.nginx.receiver]
+}
+loki.process "nginx" {
+  stage.json {
+    expressions = { request_time = "request_time" }
+  }
+  stage.metrics {
+    metric.histogram {
+      name        = "http_request_duration_seconds"
+      description = "Nginx request duration"
+      source      = "request_time"
+      buckets     = [0.05, 0.1, 0.25, 0.5, 1, 2.5]
+    }
+  }
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint { url = "http://loki:3100/loki/api/v1/push" }
+}

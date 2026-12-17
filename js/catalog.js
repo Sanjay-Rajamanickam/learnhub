@@ -1,4 +1,5 @@
 // Shared object so Member 2's code can plug in
+window.LHT = window.LHT || { begin(){}, span(n, f){ return f(); }, enrol(){} };
 window.LearnHub = { courses: [], version: 'v1.0.0' };
  
 const VIEWS = ['home', 'courses', 'enrol', 'learning', 'about'];
@@ -20,8 +21,10 @@ function renderCourses() {
   const cat = document.getElementById('category').value;
   const list = document.getElementById('course-list');
  
-  const matches = window.LearnHub.courses.filter(c =>
-    c.title.toLowerCase().includes(text) && (cat === '' || c.category === cat)
+  const matches = window.LHT.span('course_search', () =>
+    window.LearnHub.courses.filter(c =>
+      c.title.toLowerCase().includes(text) && (cat === '' || c.category === cat)
+    )
   );
  
   list.innerHTML = '';
